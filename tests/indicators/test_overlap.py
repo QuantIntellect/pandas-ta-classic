@@ -57,6 +57,16 @@ class TestOverlap:
             with pytest.raises(TypeError, match="no longer accepts 'as_dataframe'"):
                 pandas_ta.ichimoku(self.high, self.low, self.close, as_dataframe=value)
 
+    def test_alma_weights_peak_near_the_newest_bar(self):
+        """A one-bar impulse reads the weights back, newest first: exp(-(k - 7.65)^2 / (2 * (10 / 6)^2)), k = 9 to 0, over their sum."""
+        impulse = Series([0.0] * 9 + [1.0] + [0.0] * 9)
+        weights = [math.exp(-((k - 7.65) ** 2) / (2 * (10 / 6) ** 2)) for k in range(10)]
+        result = pandas_ta.alma(impulse, length=10)
+        np.testing.assert_allclose(result.iloc[9:], np.array(weights[::-1]) / sum(weights), rtol=1e-12)
+        assert result.idxmax() == 10  # one bar after the impulse
+        # A higher offset is more responsive, as the docstring says.
+        assert pandas_ta.alma(impulse, length=10, distribution_offset=0.15).idxmax() == 17
+
     def test_ma(self):
         result = pandas_ta.ma()
         assert isinstance(result, list)

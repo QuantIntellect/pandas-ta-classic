@@ -661,11 +661,11 @@ Reference ports
 definitions (TradingView built-ins and scripts, ProRealCode, the original
 papers), written without any package code.  ``tests/oracle/test_reference_ports.py``
 compares the package with them over the full SPY series, after the warm-up.
-They cover ``kst``, ``smi``, ``stc``, ``qqe``, ``squeeze_pro``,
+They cover ``alma``, ``kst``, ``smi``, ``stc``, ``qqe``, ``squeeze_pro``,
 ``ttm_trend``, ``cksp``, ``vidya``, ``ichimoku``, ``squeeze``, ``supertrend``
 (direction), ``pmax``, ``decay``, ``pvr``, daily ``cpr``, ``vwap``,
-``maxindex``, ``minindex``, ``minmaxindex``, ``vfi`` and ``ebsw``.  Nine of
-these were wrong against their sources when first ported (``kst``, ``stc``,
+``maxindex``, ``minindex``, ``minmaxindex``, ``vfi`` and ``ebsw``.  Ten of
+these were wrong against their sources when first ported (``alma``, ``kst``, ``stc``,
 ``cksp``, ``ttm_trend``, ``vfi``, ``ebsw``, ``pmax``, ``decay``, ``pvr``).
 
 ``cti`` is checked against its definition in exact arithmetic instead: the

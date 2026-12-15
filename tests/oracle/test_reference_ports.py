@@ -122,6 +122,11 @@ def test_pmax(spy):
     _close(got, ref.pmax(*(spy[c].to_numpy(float) for c in ("high", "low", "close"))), 1e-9)
 
 
+def test_alma(spy):
+    # The weights used to run from the newest bar, so the 0.85 offset put their peak on the oldest bars.
+    _close(ta.alma(spy.close), ref.alma(spy.close.to_numpy(float)), 1e-9)
+
+
 def test_decay(spy):
     # Each bar used to step down from the previous close; Tulip's decay steps down from its own previous value.
     _close(ta.decay(spy.close), ref.decay(spy.close.to_numpy(float)), 1e-9)

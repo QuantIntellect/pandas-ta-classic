@@ -241,6 +241,17 @@ def pmax(h, l, c, n=10, f=3.0):
     return out
 
 
+def alma(c, window=10, sigma=6.0, offset=0.85):
+    """ProRealCode's ALMA (the source alma cites): weight k = 0 falls on the oldest bar of the window,
+    Price[Window - 1 - k], and the curve peaks at k = Offset * (Window - 1), near the newest bar."""
+    m, s = offset * (window - 1), window / sigma
+    out = np.full(len(c), np.nan)
+    for t in range(window - 1, len(c)):
+        w = [np.exp(-((k - m) ** 2) / (2 * s * s)) for k in range(window)]
+        out[t] = sum(w[k] * c[t - (window - 1 - k)] for k in range(window)) / sum(w)
+    return out
+
+
 def decay(c, n=5):
     """Tulip's linear decay (indicators/decay.c): each bar steps 1/n down from the previous result unless the input
     is higher; floored at 0, as on tulipindicators.org/decay."""

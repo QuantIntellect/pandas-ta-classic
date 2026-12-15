@@ -361,7 +361,7 @@ def _indicators(df: pd.DataFrame) -> list[tuple[str, object]]:
     # ALMA_10: Arnaud Legoux Gaussian weights  m=0.85*9=7.65, s=10/6
     _alma10_m, _alma10_s = 0.85 * 9.0, 10.0 / 6.0
     _alma10_raw = np.array([np.exp(-((i - _alma10_m) ** 2) / (2 * _alma10_s**2)) for i in range(10)])
-    _alma10_ref = _wma_r(cv, _alma10_raw[::-1] / _alma10_raw.sum())
+    _alma10_ref = _wma_r(cv, _alma10_raw / _alma10_raw.sum())
 
     # RMA_10: SMA-seeded Wilder MA  alpha = 1/10
     _rma10 = np.full(len(cv), np.nan)

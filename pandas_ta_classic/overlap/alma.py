@@ -31,8 +31,9 @@ def alma(
     w = np.array([np.exp(-1 * ((i - m) * (i - m)) / (2 * s * s)) for i in range(length)])
     w_norm = w / w.sum()
 
-    # Calculate Result — vectorised via sliding_window_view
-    alma = _sliding_weighted_ma(close, length, w_norm[::-1])
+    # Calculate Result — vectorised via sliding_window_view. Window and weights both run from the oldest bar
+    # to the newest, so the curve peaks distribution_offset of the way toward the newest bar.
+    alma = _sliding_weighted_ma(close, length, w_norm)
 
     # Offset
     alma = apply_offset(alma, offset)
@@ -59,7 +60,13 @@ Sources:
     https://www.prorealcode.com/prorealtime-indicators/alma-arnaud-legoux-moving-average/
 
 Calculation:
-    refer to provided source
+    Default Inputs:
+        length=10, sigma=6.0, distribution_offset=0.85
+
+    m = distribution_offset * (length - 1)
+    s = length / sigma
+    W = [EXP(-(i - m)^2 / (2 * s^2)) for i in range(0, length)]  # i = 0 is the oldest bar of the window
+    ALMA = SUM(W * window) / SUM(W)
 
 Args:
     close (pd.Series): Series of 'close's

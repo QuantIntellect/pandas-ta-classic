@@ -6,10 +6,11 @@ The full per-indicator compatibility table (Native / TA-Lib / tulipy) is maintai
 Legend: ``yes`` = indicator has corresponding implementation in that library by direct name or maintained alias mapping.
 
 .. note::
-   ``alma``, ``kc``, ``kvo``, ``rvi``, ``smi`` and ``vwap`` share a name with a TA-Lib function but compute
+   ``kc``, ``kvo``, ``rvi``, ``smi`` and ``vwap`` share a name with a TA-Lib function but compute
    it differently, so their values do not match TA-Lib's (``vwap`` restarts each calendar period, TA-Lib's
    ``VWAP`` runs from the first bar). ``vidya`` seeds one bar earlier and meets TA-Lib only after several
-   hundred bars.
+   hundred bars. ``alma`` matches TA-Lib's ``ALMA`` where ``distribution_offset * (length - 1)`` is a whole
+   number, as at ``length=21``; elsewhere TA-Lib rounds the centre of the weights down to a bar.
 
 .. list-table:: pandas-ta-classic indicator support vs TA-Lib and tulipy
    :header-rows: 1

@@ -289,6 +289,8 @@ ORACLE: dict[str, Case] = {
     "typprice": Case(lambda b: [ta.typprice(b.high, b.low, b.close)], lambda b: [T.TYPPRICE(b.high, b.low, b.close)]),
     "hlc3": Case(lambda b: [ta.hlc3(b.high, b.low, b.close)], lambda b: [T.TYPPRICE(b.high, b.low, b.close)]),
     "wcp": Case(lambda b: [ta.wcp(b.high, b.low, b.close)], lambda b: [T.WCLPRICE(b.high, b.low, b.close)]),
+    # TA-Lib floors the centre of the curve to a bar; at 21 bars 0.85 * 20 = 17 is whole, so both use the same weights.
+    "alma": Case(lambda b: [ta.alma(b.close, 21)], lambda b: [T.ALMA(b.close, 21, 6.0, 0.85)]),
     "mavp": Case(
         lambda b: [ta.mavp(b.close, pd.Series(10.0, index=b.close.index))],
         lambda b: [T.MAVP(b.close, np.full(b.close.size, 10.0), 2, 30, 0)],
@@ -498,8 +500,6 @@ for _name, _fn in _TRANSFORMS.items():
 # the same function, so a value comparison would test the wrong thing.
 NO_ORACLE = {
     "ma": "a dispatcher; every MA it reaches has its own case",
-    "alma": "OPEN: native's weights are mirrored: its offset 0.85 puts the peak on the oldest bars of the window, TA-Lib's ALMA "
-    "two bars before the newest (it floors the centre to a bar); expected_values.json freezes the native values",
     "kc": "KC is EMA(typical price, 20) +- 2 * ATR(10); native uses one length for the basis of close and the band of the true range",
     "kvo": "KVO's volume force uses Klinger's trend and cumulative measurement; native signs the volume by the change of hlc3",
     "rvi": "RVI takes the deviation (10) and its smoothing (14) over two windows; native uses one length for both, "
